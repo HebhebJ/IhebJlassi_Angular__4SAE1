@@ -1,0 +1,24 @@
+.home-container {
+    padding: 1.5rem;
+    font-family: Arial, sans-serif;
+}
+
+.profile-img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+}
+
+.status-logged-in {
+    color: green;
+    font-weight: bold;
+}
+
+.status-logged-out {
+    color: red;
+    font-weight: bold;
+}
+
+button {
+    margin-right: 0.5rem;
+}

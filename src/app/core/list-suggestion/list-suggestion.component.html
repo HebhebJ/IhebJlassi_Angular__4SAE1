@@ -1,0 +1,56 @@
+<div class="page">
+    <h1 class="page-title">Liste des suggestions</h1>
+
+    <!-- 🔍 Barre de recherche (titre + catégorie) -->
+    <div class="search-bar">
+        <input type="text" class="search-input" placeholder="Rechercher une suggestion (titre ou catégorie)"
+            [(ngModel)]="searchTerm" />
+    </div>
+
+    <!-- 📝 Liste des suggestions -->
+    <div *ngFor="let suggestion of filteredSuggestions" class="suggestion-card">
+        <div class="suggestion-header">
+            <h3>{{ suggestion.title }}</h3>
+            <div class="meta">
+                <span class="category">{{ suggestion.category }}</span>
+                <span class="date">{{ suggestion.date | date:'dd MMM yyyy' }}</span>
+            </div>
+        </div>
+
+        <p class="description">
+            {{ suggestion.description }}
+        </p>
+
+        <!-- Badge status -->
+        <div class="status-row">
+            <span class="status-badge" [ngClass]="{
+          'status-accepted': suggestion.status === 'acceptee',
+          'status-rejected': suggestion.status === 'refusee',
+          'status-pending': suggestion.status === 'en_attente'
+        }">
+                {{ suggestion.status | uppercase }}
+            </span>
+        </div>
+
+        <!-- 👍 / ⭐ actions : n'apparaissent pas si status = refusee -->
+        <div class="actions" *ngIf="suggestion.status !== 'refusee'">
+            <button class="btn like-btn" (click)="likeSuggestion(suggestion)">
+                👍 Like ({{ suggestion.likes || 0 }})
+            </button>
+
+            <button class="btn fav-btn" (click)="addToFavorites(suggestion)">
+                ⭐ Ajouter aux favoris
+            </button>
+        </div>
+    </div>
+
+    <!-- ⭐ Liste des favoris -->
+    <div class="favorites" *ngIf="favorites.length > 0">
+        <h2>Mes favoris</h2>
+        <ul>
+            <li *ngFor="let fav of favorites">
+                {{ fav.title }} - <span class="category">{{ fav.category }}</span>
+            </li>
+        </ul>
+    </div>
+</div>

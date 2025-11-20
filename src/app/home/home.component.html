@@ -1,0 +1,87 @@
+<div class="home-container">
+    <!-- INTERPOLATION -->
+    <h1>{{ appTitle }}</h1>
+    <h2>Welcome, {{ username }} 👋</h2>
+    <p>User full name: {{ user.firstName }} {{ user.lastName }}</p>
+
+    <hr>
+
+    <!-- PROPERTY BINDING -->
+    <h3>Property Binding</h3>
+    <img [src]="profileImageUrl" [alt]="username + ' profile picture'" class="profile-img" />
+
+    <button (click)="toggleLogin()">
+        {{ isLoggedIn ? 'Logout' : 'Login' }}
+    </button>
+
+    <p [ngClass]="{
+      'status-logged-in': isLoggedIn,
+      'status-logged-out': !isLoggedIn
+    }">
+        {{ loginStatusMessage }}
+    </p>
+
+    <hr>
+
+    <!-- TWO-WAY BINDING -->
+    <h3>Two-Way Binding ([(ngModel)])</h3>
+
+    <label>
+        Edit message:
+        <input type="text" [(ngModel)]="message" />
+    </label>
+
+    <p>Live message: <strong>{{ message }}</strong></p>
+
+    <label>
+        Favorite color:
+        <input type="text" [(ngModel)]="favoriteColor" />
+    </label>
+
+    <p [style.color]="favoriteColor">
+        This text uses your favorite color: {{ favoriteColor }}
+    </p>
+
+    <hr>
+
+    <!-- EVENT BINDING + INTERPOLATION -->
+    <h3>Event Binding + Interpolation</h3>
+
+    <button (click)="increment()">+</button>
+    <button (click)="decrement()">-</button>
+    <span> Counter value: {{ counter }} </span>
+
+    <br /><br />
+
+    <input type="text" placeholder="Type something..." (input)="onInputChange($event)" />
+    <p>Last input value (event binding): {{ lastInputValue }}</p>
+
+    <hr>
+
+    <!-- *ngIf & *ngFor -->
+    <h3>*ngIf & *ngFor</h3>
+
+    <button (click)="showCourses = !showCourses">
+        {{ showCourses ? 'Hide courses' : 'Show courses' }}
+    </button>
+
+    <div *ngIf="showCourses; else noCourses">
+        <ul>
+            <li *ngFor="let course of courses; index as i">
+                {{ i + 1 }} - {{ course }}
+            </li>
+        </ul>
+    </div>
+
+    <ng-template #noCourses>
+        <p>No courses to display.</p>
+    </ng-template>
+
+    <hr>
+
+    <!-- PIPES -->
+    <h3>Pipes</h3>
+    <p>Today: {{ today | date: 'fullDate' }}</p>
+    <p>Current time: {{ today | date: 'shortTime' }}</p>
+    <p>Product price: {{ productPrice | currency: 'EUR' }}</p>
+</div>
