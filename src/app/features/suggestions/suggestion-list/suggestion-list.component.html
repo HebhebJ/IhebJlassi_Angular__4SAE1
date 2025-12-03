@@ -1,0 +1,73 @@
+<div class="page">
+
+    <!-- 🔍 SEARCH BAR -->
+    <h1 class="page-title">Suggestions</h1>
+
+    <div class="search-bar">
+        <input type="text" class="search-input" placeholder="Rechercher par titre ou catégorie..."
+            [(ngModel)]="searchTerm" />
+    </div>
+
+    <!-- 📝 LIST -->
+    <div *ngFor="let suggestion of filteredSuggestions" class="suggestion-card">
+
+        <!-- TITLE + META -->
+        <div class="header-row">
+            <h2 class="title">{{ suggestion.title }}</h2>
+
+            <div class="meta">
+                <span class="category">{{ suggestion.category }}</span>
+                <span class="date">{{ suggestion.date | date: 'dd MMM yyyy' }}</span>
+            </div>
+        </div>
+
+        <!-- DESCRIPTION -->
+        <p class="description">
+            {{ suggestion.description }}
+        </p>
+
+        <!-- STATUS BADGE -->
+        <div class="status-row">
+            <span class="status-badge" [ngClass]="{
+          'status-accepted': suggestion.status === 'acceptee',
+          'status-rejected': suggestion.status === 'refusee',
+          'status-pending': suggestion.status === 'en_attente'
+        }">
+                {{ suggestion.status | uppercase }}
+            </span>
+        </div>
+
+        <!-- ACTIONS -->
+        <div class="actions">
+
+            <!-- Like button -->
+            <button class="btn like-btn" (click)="likeSuggestion(suggestion)">
+                👍 Like ({{ suggestion.likes || 0 }})
+            </button>
+
+            <!-- Add to favorites -->
+            <button class="btn fav-btn" (click)="addToFavorites(suggestion)">
+                ⭐ Favori
+            </button>
+
+            <!-- Details -->
+            <button class="btn details-btn" [routerLink]="['/suggestions', suggestion.id]">
+                🔍 Détails
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- ⭐ FAVORITES -->
+    <div *ngIf="favorites.length > 0" class="favorites">
+        <h3>⭐ Mes favoris</h3>
+
+        <ul>
+            <li *ngFor="let fav of favorites">
+                {{ fav.title }} — <span class="category">{{ fav.category }}</span>
+            </li>
+        </ul>
+    </div>
+
+</div>

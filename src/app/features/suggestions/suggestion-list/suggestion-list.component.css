@@ -1,0 +1,138 @@
+.page {
+    max-width: 1100px;
+    margin: 24px auto;
+    padding: 0 16px;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+.page-title {
+    text-align: center;
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+    color: #1f3b5d;
+}
+
+.search-bar {
+    margin-bottom: 20px;
+}
+
+.search-input {
+    width: 100%;
+    padding: 12px 18px;
+    border-radius: 30px;
+    border: 1px solid #d3d8e0;
+    font-size: 1rem;
+    background: white;
+}
+
+.suggestion-card {
+    background: #fff;
+    border: 1px solid #e4e7ec;
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 18px;
+    box-shadow: 0 4px 8px rgba(15, 23, 42, 0.06);
+}
+
+.header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.title {
+    margin: 0;
+    color: #1f2937;
+    font-size: 1.4rem;
+}
+
+.meta {
+    text-align: right;
+}
+
+.category {
+    color: #3f8cff;
+    font-weight: 600;
+    margin-right: 8px;
+}
+
+.date {
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.description {
+    margin: 12px 0 16px;
+    color: #444;
+}
+
+.status-row {
+    margin-bottom: 16px;
+}
+
+.status-badge {
+    padding: 6px 12px;
+    border-radius: 25px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.status-accepted {
+    background: #d9f7e8;
+    color: #0b7d38;
+}
+
+.status-rejected {
+    background: #ffe1e1;
+    color: #c0392b;
+}
+
+.status-pending {
+    background: #fff2c6;
+    color: #b08000;
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    border: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.95rem;
+}
+
+.like-btn {
+    background: #3f8cff;
+    color: white;
+}
+
+.fav-btn {
+    background: #ffd54f;
+    color: #333;
+}
+
+.details-btn {
+    background: #e5e7eb;
+    color: #111827;
+}
+
+.details-btn:hover {
+    background: #d1d5db;
+}
+
+.favorites {
+    margin-top: 30px;
+    padding: 10px;
+    background: #fff;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+}
+
+.favorites h3 {
+    margin-bottom: 10px;
+}

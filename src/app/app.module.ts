@@ -7,7 +7,8 @@ import { HeaderComponent } from './core/header/header.component';
 import { HomeComponent } from './home/home.component';
 import { FormsModule } from '@angular/forms';
 import { FooterComponent } from './core/footer/footer.component';
-import { ListSuggestionComponent } from './core/list-suggestion/list-suggestion.component'; // 👈 add this
+import { ListSuggestionComponent } from './core/list-suggestion/list-suggestion.component';
+import { NotfoundComponent } from './core/notfound/notfound.component'; // 👈 add this
 
 @NgModule({
   declarations: [
@@ -15,7 +16,8 @@ import { ListSuggestionComponent } from './core/list-suggestion/list-suggestion.
     HeaderComponent,
     HomeComponent,
     FooterComponent,
-    ListSuggestionComponent
+    ListSuggestionComponent,
+    NotfoundComponent
   ],
   imports: [
     BrowserModule,
