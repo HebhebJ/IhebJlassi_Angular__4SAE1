@@ -17,13 +17,21 @@ export class SuggestionDetailsComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
-    const id = Number(this.route.snapshot.paramMap.get('id'));
 
     // ici, tu peux retrouver depuis la liste (ou un service)
-    this.suggestion = suggestionsMock.find((s: Suggestion) => s.id === id);
+    this.route.params.subscribe(params => {
+      const suggestionId = +params['id']; // le + convertit en number
+      this.suggestion = suggestionsMock.find(s => s.id === suggestionId);
+    });
   }
 
   backToList(): void {
     this.router.navigate(['/suggestions']);
   }
+  Nextsuggestion(): void {
+    const nextId = this.suggestion ? this.suggestion.id + 1 : 1;
+    this.router.navigate(['/suggestions', nextId]);
+  }
+
+
 }

@@ -3,6 +3,7 @@ import { RouterModule, Routes } from '@angular/router';
 import { HomeComponent } from './core/home/home.component';
 import { NotfoundComponent } from './core/notfound/notfound.component';
 import { ListSuggestionComponent } from './core/list-suggestion/list-suggestion.component'; // pour la partie 1
+import { SuggestionFormComponent } from './features/suggestions/suggestion-form/suggestion-form.component';
 
 const routes: Routes = [
   { path: '', redirectTo: '/home', pathMatch: 'full' },

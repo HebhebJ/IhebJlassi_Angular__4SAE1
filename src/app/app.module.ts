@@ -5,7 +5,7 @@ import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { HeaderComponent } from './core/header/header.component';
 import { HomeComponent } from './home/home.component';
-import { FormsModule } from '@angular/forms';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { FooterComponent } from './core/footer/footer.component';
 import { ListSuggestionComponent } from './core/list-suggestion/list-suggestion.component';
 import { NotfoundComponent } from './core/notfound/notfound.component'; // 👈 add this
@@ -18,12 +18,14 @@ import { NotfoundComponent } from './core/notfound/notfound.component'; // 👈 
     FooterComponent,
     ListSuggestionComponent,
     NotfoundComponent
+    
   ],
   imports: [
     BrowserModule,
     AppRoutingModule
     , FormsModule // 👈 add this
-  ],
+  ,    ReactiveFormsModule
+],
   providers: [
     provideClientHydration()
   ],

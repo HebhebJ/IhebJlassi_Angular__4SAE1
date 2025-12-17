@@ -7,6 +7,9 @@
         <input type="text" class="search-input" placeholder="Rechercher par titre ou catégorie..."
             [(ngModel)]="searchTerm" />
     </div>
+    <button class="btn btn-success mb-3" routerLink="/suggestions/new">
+        Ajouter suggestion
+    </button>
 
     <!-- 📝 LIST -->
     <div *ngFor="let suggestion of filteredSuggestions" class="suggestion-card">

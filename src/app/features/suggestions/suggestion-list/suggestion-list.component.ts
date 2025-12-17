@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { Suggestion } from '../../../models/suggestion';
 import { suggestionsMock } from '../../../data/suggestions-mock';
+import { SuggestionsService } from '../suggestions.service';
 
 @Component({
   selector: 'app-suggestion-list',
@@ -8,9 +9,10 @@ import { suggestionsMock } from '../../../data/suggestions-mock';
   styleUrls: ['./suggestion-list.component.css']
 })
 export class SuggestionListComponent {
+  constructor(private suggestionsService: SuggestionsService) { }
 
   // 🔹 List of suggestions (from mock)
-  suggestions: Suggestion[] = suggestionsMock;
+  suggestions: Suggestion[] = [];
 
   // 🔍 Search input
   searchTerm: string = '';
@@ -42,5 +44,8 @@ export class SuggestionListComponent {
     if (!this.favorites.some(f => f.id === s.id)) {
       this.favorites.push(s);
     }
+  }
+  ngOnInit(): void {
+    this.suggestions = this.suggestionsService.getAll();
   }
 }

@@ -1,0 +1,58 @@
+<div class="card p-4">
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+
+        <div class="mb-3">
+            <label for="title">Titre :</label>
+            <input id="title" type="text" class="form-control" formControlName="title">
+
+            <small class="text-danger" *ngIf="title?.touched && title?.errors?.['required']">
+                Le titre est obligatoire.
+            </small>
+            <small class="text-danger" *ngIf="title?.touched && title?.errors?.['minlength']">
+                Le titre doit contenir au minimum 5 caractères.
+            </small>
+            <small class="text-danger" *ngIf="title?.touched && title?.errors?.['pattern']">
+                Le titre doit commencer par une majuscule et contenir uniquement des lettres.
+            </small>
+        </div>
+
+        <div class="mb-3">
+            <label for="description">Description :</label>
+            <textarea id="description" class="form-control" formControlName="description"></textarea>
+
+            <small class="text-danger" *ngIf="description?.touched && description?.errors?.['required']">
+                La description est obligatoire.
+            </small>
+            <small class="text-danger" *ngIf="description?.touched && description?.errors?.['minlength']">
+                La description doit contenir au minimum 30 caractères.
+            </small>
+        </div>
+
+        <div class="mb-3">
+            <label for="category">Catégorie :</label>
+            <select id="category" class="form-select" formControlName="category">
+                <option value="">-- Sélectionnez une catégorie --</option>
+                <option *ngFor="let cat of categories" [value]="cat">{{ cat }}</option>
+            </select>
+
+            <small class="text-danger" *ngIf="category?.touched && category?.errors?.['required']">
+                La catégorie est obligatoire.
+            </small>
+        </div>
+
+        <div class="mb-3">
+            <label for="date">Date :</label>
+            <input id="date" type="text" class="form-control" formControlName="date" readonly>
+        </div>
+
+        <div class="mb-3">
+            <label for="status">Status :</label>
+            <input id="status" type="text" class="form-control" formControlName="status" readonly>
+        </div>
+
+        <button type="submit" class="btn btn-primary" [disabled]="form.invalid">
+            Soumettre
+        </button>
+
+    </form>
+</div>

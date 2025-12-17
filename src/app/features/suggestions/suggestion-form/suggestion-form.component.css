@@ -1,0 +1,64 @@
+/* Card spacing */
+.card {
+    max-width: 650px;
+    margin: 40px auto;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    padding: 20px;
+}
+
+/* Space between each form block */
+.mb-3 {
+    margin-bottom: 1.0rem !important;
+}
+
+/* Labels */
+label {
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    display: block;
+}
+
+/* Inputs / textarea / select */
+input.form-control,
+textarea.form-control,
+select.form-select {
+    padding: 10px;
+    border-radius: 6px;
+}
+
+/* Extra space below inputs before error messages */
+input.form-control,
+textarea.form-control,
+select.form-select {
+    margin-bottom: 0.4rem;
+}
+
+/* Error messages spacing */
+.text-danger {
+    display: block;
+    font-size: 0.85rem;
+    margin-top: 0.25rem;
+}
+
+/* Readonly fields */
+input[readonly] {
+    background-color: #f8f9fa;
+    cursor: not-allowed;
+}
+
+/* Submit button spacing */
+button[type="submit"] {
+    margin-top: 1.5rem;
+    width: 100%;
+    padding: 10px;
+    font-weight: 600;
+    border-radius: 6px;
+}
+
+/* Invalid field highlight (bonus, clean) */
+input.ng-invalid.ng-touched,
+textarea.ng-invalid.ng-touched,
+select.ng-invalid.ng-touched {
+    border-color: #dc3545;
+}
